@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6F4E37">
+  <title>English Skills Assessment — اختبار مهارات اللغة الإنجليزية</title>
+  <meta name="description" content="اختبار تفاعلي لمهارات اللغة الإنجليزية للمبتدئين: معاني الكلمات، ترتيب الجمل، اكتشاف الخطأ، والاستماع.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى — Skip to content</a>
+
+<div class="app-shell">
+
+  <header class="brand-bar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/icons/graduation.svg" alt="" width="34" height="34">
+      <div class="brand-text">
+        <span class="brand-en" lang="en" dir="ltr">English Skills Assessment</span>
+        <span class="brand-ar">اختبار مهارات اللغة الإنجليزية</span>
+      </div>
+    </div>
+    <span class="brand-badge" id="brand-badge">A1–A2</span>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ 1) صفحة الترحيب ============================ -->
+    <section class="screen is-active" id="screen-welcome" aria-labelledby="welcome-title">
+      <div class="card welcome-card">
+        <div class="welcome-mark">
+          <img src="assets/icons/graduation.svg" alt="" width="52" height="52">
+        </div>
+        <h1 class="title-en" id="welcome-title" lang="en" dir="ltr">English Skills Assessment</h1>
+        <h2 class="title-ar">اختبار مهارات اللغة الإنجليزية</h2>
+        <p class="lead">
+          مرحبًا بك! هذا اختبار قصير لقياس مهاراتك في الكلمات والجمل والاستماع.
+          <span class="lead-en" lang="en" dir="ltr">Welcome! This is a short test of your English words, sentences and listening skills.</span>
+        </p>
+
+        <form id="welcome-form" novalidate>
+          <label class="field-label" for="student-name">
+            اسمك بالكامل <span class="label-en" lang="en" dir="ltr">Your full name</span>
+          </label>
+          <input
+            class="field-input"
+            id="student-name"
+            name="studentName"
+            type="text"
+            autocomplete="name"
+            maxlength="60"
+            placeholder="Enter your full name — اكتب اسمك بالكامل"
+            aria-describedby="name-error"
+            required>
+          <p class="field-error" id="name-error" role="alert" hidden>اكتب اسمك أولًا — Please enter your name.</p>
+
+          <button class="btn btn-primary btn-block" id="btn-to-integrity" type="submit">
+            <span class="btn-ar">ابدأ الاختبار</span>
+            <span class="btn-en" lang="en" dir="ltr">Start Exam</span>
+          </button>
+        </form>
+
+        <ul class="meta-chips" id="welcome-meta">
+          <li><span id="meta-questions">65</span> سؤالًا · <span lang="en" dir="ltr">questions</span></li>
+          <li><span id="meta-sections">4</span> أقسام · <span lang="en" dir="ltr">sections</span></li>
+          <li>≈ <span id="meta-minutes">31</span> دقيقة · <span lang="en" dir="ltr">minutes</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================== 2) رسالة النزاهة التعليمية ====================== -->
+    <section class="screen" id="screen-integrity" aria-labelledby="integrity-title">
+      <div class="card integrity-card">
+        <div class="integrity-badge">
+          <img src="assets/icons/shield.svg" alt="" width="30" height="30">
+          <span id="integrity-title">رسالة النزاهة التعليمية</span>
+        </div>
+
+        <blockquote class="hadith">
+          <p class="hadith-ar">قال رسول الله ﷺ</p>
+          <p class="hadith-quote">«من غشنا فليس منا»</p>
+          <p class="hadith-en" lang="en" dir="ltr">“Whoever cheats us is not one of us.”</p>
+          <cite class="hadith-source" lang="en" dir="ltr">Sahih Muslim</cite>
+        </blockquote>
+
+        <p class="integrity-message">
+          هذا الاختبار لقياس مستواك الحقيقي. أجب بنفسك، ولا تستخدم أي وسائل مساعدة أو تنسخ الأسئلة.
+          <span class="lead-en" lang="en" dir="ltr">This exam measures your actual English skills. Answer independently and honestly.</span>
+        </p>
+
+        <label class="check-row" for="agree-check">
+          <input type="checkbox" id="agree-check">
+          <span class="check-box" aria-hidden="true"></span>
+          <span class="check-text">
+            أفهم التعليمات وسأؤدي الاختبار بأمانة.
+            <span class="label-en" lang="en" dir="ltr">I understand and will complete this exam honestly.</span>
+          </span>
+        </label>
+
+        <div class="row-actions">
+          <button class="btn btn-ghost" id="btn-back-welcome" type="button">رجوع</button>
+          <button class="btn btn-primary" id="btn-to-overview" type="button" disabled>
+            <span class="btn-ar">متابعة</span>
+            <span class="btn-en" lang="en" dir="ltr">Continue</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3) معلومات الاختبار ======================= -->
+    <section class="screen" id="screen-overview" aria-labelledby="overview-title">
+      <div class="card overview-card">
+        <h2 class="section-heading" id="overview-title">معلومات الاختبار <span class="label-en" lang="en" dir="ltr">Exam Overview</span></h2>
+        <p class="lead small">
+          الاختبار مكوّن من أربعة أقسام، ولكل سؤال وقت محدد. لا يمكن الرجوع إلى سؤال بعد اعتماده.
+          <span class="lead-en" lang="en" dir="ltr">Four sections, each question is timed, and you cannot go back after confirming.</span>
+        </p>
+
+        <div class="section-grid" id="section-grid"><!-- يُبنى من config.js --></div>
+
+        <div class="overview-total">
+          <div>
+            <span class="total-number" id="total-questions">65</span>
+            <span class="total-label">سؤالًا في المجموع <span class="label-en" lang="en" dir="ltr">questions in total</span></span>
+          </div>
+          <div>
+            <span class="total-number" id="total-minutes">31</span>
+            <span class="total-label">دقيقة تقديرية <span class="label-en" lang="en" dir="ltr">estimated minutes</span></span>
+          </div>
+        </div>
+
+        <div class="row-actions">
+          <button class="btn btn-ghost" id="btn-back-integrity" type="button">رجوع</button>
+          <button class="btn btn-primary btn-block-mobile" id="btn-start-exam" type="button">
+            <span class="btn-ar">ابدأ القسم الأول</span>
+            <span class="btn-en" lang="en" dir="ltr">Start Section 1</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 4) شاشة الاختبار ========================== -->
+    <section class="screen" id="screen-exam" aria-labelledby="exam-heading">
+      <div class="exam-topbar card">
+        <div class="exam-top-row">
+          <span class="chip chip-student" id="exam-student">—</span>
+          <span class="chip chip-section" id="exam-section">—</span>
+          <span class="chip chip-count" id="exam-qcount">Question 1 of 65</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="تقدم الاختبار" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="exam-bottom-row">
+          <span class="progress-label" id="progress-label">Progress 0%</span>
+          <span class="timer-text" id="timer-text" aria-live="off">00:25</span>
+        </div>
+        <div class="timer-track" role="timer" aria-label="الوقت المتبقي للسؤال" id="timer-track">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+
+      <h2 class="sr-only" id="exam-heading">سؤال الاختبار</h2>
+      <div class="card question-card" id="question-card"><!-- يُبنى في app.js --></div>
+
+      <p class="focus-notice" id="focus-notice" role="status" hidden>
+        لاحظنا أنك غادرت صفحة الاختبار. أجب بنفسك من فضلك.
+        <span class="label-en" lang="en" dir="ltr">We noticed you left the exam page. Please answer on your own.</span>
+      </p>
+    </section>
+
+    <!-- ======================= 5) الانتقال بين الأقسام ======================= -->
+    <section class="screen" id="screen-transition" aria-labelledby="transition-title">
+      <div class="card transition-card">
+        <div class="transition-icon"><img src="assets/icons/check-circle.svg" alt="" width="54" height="54"></div>
+        <h2 class="transition-title" id="transition-title">Section 1 Completed</h2>
+        <p class="transition-ar" id="transition-ar">أكملت قسم المعاني بنجاح.</p>
+        <p class="transition-next" id="transition-next">Next: Sentence Builder</p>
+        <p class="transition-hint">لن تظهر الدرجات إلا في نهاية الاختبار. <span class="label-en" lang="en" dir="ltr">Scores are shown only at the end.</span></p>
+        <button class="btn btn-primary btn-block" id="btn-next-section" type="button">
+          <span class="btn-ar">متابعة</span>
+          <span class="btn-en" lang="en" dir="ltr">Continue</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================== 6) صفحة النتائج ========================== -->
+    <section class="screen" id="screen-results" aria-labelledby="results-heading">
+      <div id="results-body"><!-- يُبنى في results.js --></div>
+    </section>
+
+    <!-- ========================= 7) مراجعة الإجابات ========================= -->
+    <section class="screen" id="screen-review" aria-labelledby="review-heading">
+      <div class="card review-head">
+        <h2 class="section-heading" id="review-heading">مراجعة الإجابات <span class="label-en" lang="en" dir="ltr">Review Answers</span></h2>
+        <div class="review-legend">
+          <span class="legend-item"><span class="dot dot-correct"></span> صحيحة <span lang="en" dir="ltr">Correct</span></span>
+          <span class="legend-item"><span class="dot dot-wrong"></span> خاطئة <span lang="en" dir="ltr">Wrong</span></span>
+          <span class="legend-item"><span class="dot dot-skip"></span> بدون إجابة <span lang="en" dir="ltr">Not answered</span></span>
+        </div>
+        <button class="btn btn-ghost" id="btn-back-results" type="button">رجوع إلى النتيجة</button>
+      </div>
+      <div id="review-body"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <span>يُحفظ تقدمك في هذا المتصفح فقط. <span class="label-en" lang="en" dir="ltr">Your progress is stored in this browser only.</span></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ترتيب التحميل مهم: الإعدادات ثم البنك ثم الوحدات ثم التطبيق -->
+<script src="js/config.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/results.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
